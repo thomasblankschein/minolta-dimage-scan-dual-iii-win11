@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dimage-dual3"
+version = "0.1.0"
+description = "Minolta Dimage Scan Dual III film scanner tool for Windows (WinUSB/libusb), ported from the SANE avision backend"
+readme = "README.md"
+license = { text = "GPL-2.0-or-later" }
+requires-python = ">=3.9"
+dependencies = ["pyusb>=1.2.1", "libusb-package>=1.0.26.1", "numpy>=1.22", "tifffile>=2022.2.2"]
+
+[project.scripts]
+dimage-dual3 = "dimage_dual3.cli:main"
+
+[tool.setuptools]
+packages = ["dimage_dual3"]
