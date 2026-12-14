@@ -35,7 +35,8 @@ def _inquiry():
 
 
 class SimulatedScanner:
-    def __init__(self, holder=2, frames=6, fail_status_on=None):
+    def __init__(self, holder=2, frames=6, fail_status_on=None,
+                 busy_after_move=1):
         self.inbox = bytearray()       # bytes the host may read (bulk-in)
         self.expect_out = 0            # data-out bytes still expected
         self.pending = None            # command waiting for data-out
@@ -53,6 +54,11 @@ class SimulatedScanner:
         self.gamma_sent = {}
         self.accel_sent = []
         self.fail_status_on = fail_status_on
+        # like the real Dual III: OBJECT POSITION is acknowledged at once,
+        # then the next commands get BUSY while the holder moves
+        self.busy_after_move = busy_after_move
+        self.busy = 0
+        self.busy_answers = 0
 
     # transport interface -------------------------------------------------
     def write_bulk(self, data, timeout):
@@ -116,6 +122,13 @@ class SimulatedScanner:
         length = int.from_bytes(cdb[6:9], "big")
         self.log.append((op, dtc, length if op in (0x28, 0x2A) else
                          cdb[4]))
+        if self.busy and op != 0x03:
+            self.busy -= 1
+            self.busy_answers += 1
+            self.inbox.append(0x08)
+            return
+        if op == 0x31:
+            self.busy = self.busy_after_move
         if self.fail_status_on and self.fail_status_on(cdb):
             self._fail(0x05, 0x24, 0x00)
             return

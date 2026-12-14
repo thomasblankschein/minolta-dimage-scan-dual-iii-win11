@@ -123,7 +123,9 @@ Use `--log` at every step and keep the log if something goes wrong.
 4. **Film holder**: insert the strip holder, then
    `windows\dimage-dual3.bat --log 3-info.txt --no-calibrate info`.
    Expected: "Film holder (35mm strip), frame 1 of 6".
-   Then `... --no-calibrate frame 3`: the holder must move.
+   Then `... --no-calibrate frame 3` and `info` again: it must report
+   frame 3. The holder does not move yet; the scanner goes there at the
+   next scan.
 5. **Preview scan**: `windows\dimage-dual3.bat --log 4-scan.txt scan --frame 1 -r 300 -o test300.tif`.
    Check the image: correct orientation, no stripes, plausible colors.
 6. **Full scan**: `... scan --frame 1 -m color16 -o test-full.tif`

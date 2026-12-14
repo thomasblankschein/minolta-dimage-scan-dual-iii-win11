@@ -127,3 +127,14 @@ def test_colorpack_16bit():
     assert (out[..., 0] == src[0:lines, :, 0]).all()
     assert (out[..., 1] == src[1:lines + 1, :, 1]).all()
     assert (out[..., 2] == src[2:lines + 2, :, 2]).all()
+
+
+def test_busy_after_go_home(monkeypatch):
+    """Dual III log: OBJECT POSITION is acknowledged at once, then RELEASE
+    UNIT gets BUSY (0x08). The tool must wait, not fail."""
+    import dimage_dual3.transport as t
+    monkeypatch.setattr(t, "BUSY_DELAY", 0.01)
+    s, sim = open_sim(busy_after_move=5)
+    img, g = s.scan(ScanSettings(resolution=100, frame=1))
+    assert sim.busy_answers >= 5
+    assert not sim.reserved          # release unit went through

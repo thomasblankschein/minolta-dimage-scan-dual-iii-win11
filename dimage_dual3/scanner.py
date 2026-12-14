@@ -309,8 +309,14 @@ class DualIII:
         cdb[1] = position
         self.cmd(cdb)
 
-    def go_home(self):
+    def go_home(self, wait=True):
+        """OBJECT POSITION go home. The Dual III acknowledges at once and
+        then moves the holder; with wait, poll TEST UNIT READY until the
+        move is done (as SANE does for the Dual IV), so the next command
+        is not sent into a busy scanner."""
         self.object_position(OP_GO_HOME)
+        if wait:
+            self.wait_ready(0.5, tries=60)
 
     # ------------------------------------------------------------ open
 
@@ -579,7 +585,7 @@ class DualIII:
 
     def _end_scan(self):
         """reader_process () cleanup: go home (new protocol film scanner),
-        release unit."""
+        wait until the move is done, release unit."""
         if self.inq.new_protocol:
             try:
                 self.go_home()

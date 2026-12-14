@@ -142,7 +142,8 @@ def cmd_frame(args):
     s = open_scanner(args, calibrate=False)
     with s:
         s.set_frame(args.number)
-        _say("Moved to frame %d." % args.number)
+        _say("Frame %d selected. The scanner moves there at the next scan." %
+             args.number)
 
 
 def cmd_eject(args):
@@ -173,7 +174,7 @@ def cmd_scan(args):
         for index, frame in enumerate(frames, 1):
             st = build_settings(args, frame)
             if frame is not None:
-                _say("Moving to frame %d ..." % frame)
+                _say("Selecting frame %d ..." % frame)
                 s.set_frame(frame)
                 st.frame = None  # already there
             if args.autofocus:

@@ -33,6 +33,9 @@ SCSI_INQUIRY = 0x12
 STD_TIMEOUT = 30000          # ms, write and read
 STD_STATUS_TIMEOUT = 10000   # ms
 
+BUSY_DELAY = 0.5             # s between resends while busy
+BUSY_TIMEOUT = 60            # s
+
 STATUS_UNTESTED, STATUS_BULK, STATUS_INT = 0, 1, 2
 
 
@@ -295,6 +298,7 @@ class Connection:
             trace.debug("    data-out %s", _hex(data_out))
 
         retry = 4
+        busy_until = None
         while True:
             retry -= 1
             if retry == 0:
@@ -356,8 +360,21 @@ class Connection:
                 trace.debug("    status read failed: %s - resending", e)
                 continue
             if st == "BUSY":
-                # SANE: DEVICE_BUSY is "not good, not inval" -> resend
-                trace.debug("    busy - resending")
+                # SANE resends at once. The Dual III answers BUSY while the
+                # film holder still moves (e.g. right after OBJECT
+                # POSITION), so wait between resends and allow up to
+                # BUSY_TIMEOUT seconds; busy answers do not use up the
+                # I/O retries.
+                now = time.monotonic()
+                if busy_until is None:
+                    busy_until = now + BUSY_TIMEOUT
+                if now >= busy_until:
+                    raise DeviceBusy("scanner still busy after %d s" %
+                                     BUSY_TIMEOUT)
+                trace.debug("    busy - waiting %.1f s, then resending",
+                            BUSY_DELAY)
+                time.sleep(BUSY_DELAY)
+                retry += 1
                 continue
             if st == "SENSE":
                 self._request_sense(write_timeout, read_timeout,
