@@ -272,14 +272,20 @@ class DualIII:
         self.cmd(bytes(6))
 
     def wait_ready(self, delay=1.0, tries=10):
+        last = None
         for _ in range(tries):
             try:
                 self.test_unit_ready()
                 time.sleep(delay)
                 return
             except ScannerError as e:
+                last = e
                 log.debug("wait_ready: %s", e)
                 time.sleep(delay)
+        # Extension: report the last sense text, not only "not ready".
+        if last is not None:
+            raise ScannerError("scanner did not become ready: %s" % last,
+                               last.kind, last.sense)
         raise ScannerError("scanner did not become ready", "IO_ERROR")
 
     def wait_for_light(self):

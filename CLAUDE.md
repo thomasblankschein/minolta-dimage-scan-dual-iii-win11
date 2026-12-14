@@ -143,6 +143,15 @@ README test procedure, steps 1–4 passed:
   60 s, without consuming I/O retries; `go_home()` polls TEST UNIT READY
   until the move finishes before anything else is sent. Simulator now
   answers BUSY after OBJECT POSITION; test `test_busy_after_go_home`.
+* **After a power cycle** (later the same day) INQUIRY worked but TEST
+  UNIT READY kept failing: status 0x02, sense `f0 00 43 ... 80 02` =
+  MEDIUM ERROR + EOM bit, ASC 0x80/0x02, which avision.c names "ADF cover
+  open" (SANE_STATUS_COVER_OPEN). The tool printed only "scanner did not
+  become ready". The owner checked the film holder and power-cycled the
+  scanner again, and `info` then worked ("Film holder: empty"). So on the Dual
+  III this code means a holder/door problem. Sense table now has all
+  avision.c 0x80 codes; `wait_ready` reports the last sense; the CLI
+  prints a holder hint for COVER_OPEN.
 
 ## Open points (next steps)
 

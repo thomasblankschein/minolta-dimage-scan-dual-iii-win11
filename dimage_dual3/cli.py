@@ -299,6 +299,9 @@ def main(argv=None):
         if e.kind == "NOT_FOUND":
             log.error("See README, section 'Install the WinUSB "
                       "driver'.")
+        elif e.kind == "COVER_OPEN":
+            log.error("Check the film holder: push it fully in or take it "
+                      "out, close the door, then power-cycle the scanner.")
         return 2
     except KeyboardInterrupt:
         log.error("cancelled")

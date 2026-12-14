@@ -89,6 +89,21 @@ _ADDITIONAL_SENSE = {
     (0x49, 0x00): ("Invalid message error", None),
     (0x60, 0x00): ("Lamp failure", None),
     (0x62, 0x00): ("Scan head positioning error", None),
+    # ADF codes from avision.c. The Dual III (fw 1.10) answers TEST UNIT
+    # READY with MEDIUM ERROR 0x80/0x02 after a power cycle, so for this
+    # film scanner the "ADF cover" is presumably the holder door/slot.
+    (0x80, 0x01): ("ADF paper jam", "JAMMED"),
+    (0x80, 0x02): ("ADF cover open", "COVER_OPEN"),
+    (0x80, 0x03): ("ADF chute empty", "NO_DOCS"),
+    (0x80, 0x04): ("ADF paper end", "EOF"),
+    (0x80, 0x05): ("Multi-feed (AV220,Kodak)", None),
+    (0x80, 0x06): ("ADF prefeeding (OKI only)", None),
+    (0x80, 0x07): ("Flatbed cover open (OKI only)", "COVER_OPEN"),
+    (0x80, 0x08): ("FW module doesn't match with scanner", None),
+    (0x80, 0x09): ("Papers fed from multiple trays (DM272)", None),
+    (0x80, 0x0A): ("ADF Paper Start", None),
+    (0x80, 0x0B): ("Multiple ADF paper End and Start", None),
+    (0x80, 0x0C): ("Multiple ADF paper End", None),
     (0x81, 0x00): ("front door open", "COVER_OPEN"),
     (0x81, 0x01): ("holder cartridge open", "COVER_OPEN"),
     (0x81, 0x02): ("no film inside", "NO_DOCS"),
