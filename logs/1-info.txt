@@ -1,0 +1,22 @@
+08:25:25.674 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+08:25:25.942 dimage_dual3.usb USB endpoints: bulk-out 0x01, bulk-in 0x83, int-in 0x82
+08:25:25.942 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+08:25:25.943 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+08:25:25.943 dimage_dual3.trace     status 0x00
+08:25:25.944 dimage_dual3 Inquiry: MINOLTA FS-V3 1.10
+08:25:25.944 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+08:25:25.944 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+08:25:25.945 dimage_dual3.trace     status 0x00
+08:25:25.945 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:25:25.945 dimage_dual3.trace     status 0x00
+08:25:26.946 dimage_dual3.trace >>> CDB 28 00 87 00 0a 0d 00 00 08 00  out=0 in=8
+08:25:26.947 dimage_dual3.trace     data-in ff 80 02 42 00 00 00 00
+08:25:26.948 dimage_dual3.trace     status 0x00
+08:25:26.948 dimage_dual3 frame info ff 80 02 42 00 00 00 00: holder empty, frame 128 of 2
+08:25:26.952 dimage_dual3.trace >>> CDB 28 00 87 00 0a 0d 00 00 08 00  out=0 in=8
+08:25:26.954 dimage_dual3.trace     data-in ff 80 02 42 00 00 00 00
+08:25:26.955 dimage_dual3.trace     status 0x00
+08:25:26.955 dimage_dual3 frame info ff 80 02 42 00 00 00 00: holder empty, frame 128 of 2
+08:25:26.956 dimage_dual3.trace >>> CDB 28 00 a0 00 0a 0d 00 00 01 00  out=0 in=1
+08:25:26.957 dimage_dual3.trace     data-in 01
+08:25:26.958 dimage_dual3.trace     status 0x00

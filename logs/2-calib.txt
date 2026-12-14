@@ -1,0 +1,80 @@
+08:59:52.030 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+08:59:52.121 dimage_dual3.usb USB endpoints: bulk-out 0x01, bulk-in 0x83, int-in 0x82
+08:59:52.121 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+08:59:52.122 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+08:59:52.122 dimage_dual3.trace     status 0x00
+08:59:52.122 dimage_dual3 Inquiry: MINOLTA FS-V3 1.10
+08:59:52.122 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+08:59:52.123 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+08:59:52.124 dimage_dual3.trace     status 0x00
+08:59:52.124 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:52.124 dimage_dual3.trace     status 0x02
+08:59:52.124 dimage_dual3.trace >>> REQUEST SENSE
+08:59:52.124 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:52.125 dimage_dual3.trace     status 0x00
+08:59:52.125 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:52.125 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:53.125 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:53.126 dimage_dual3.trace     status 0x02
+08:59:53.126 dimage_dual3.trace >>> REQUEST SENSE
+08:59:53.127 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:53.127 dimage_dual3.trace     status 0x00
+08:59:53.127 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:53.127 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:54.128 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:54.129 dimage_dual3.trace     status 0x02
+08:59:54.129 dimage_dual3.trace >>> REQUEST SENSE
+08:59:54.129 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:54.130 dimage_dual3.trace     status 0x00
+08:59:54.130 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:54.130 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:55.131 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:55.133 dimage_dual3.trace     status 0x02
+08:59:55.133 dimage_dual3.trace >>> REQUEST SENSE
+08:59:55.134 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:55.135 dimage_dual3.trace     status 0x00
+08:59:55.135 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:55.136 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:56.136 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:56.138 dimage_dual3.trace     status 0x02
+08:59:56.138 dimage_dual3.trace >>> REQUEST SENSE
+08:59:56.140 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:56.141 dimage_dual3.trace     status 0x00
+08:59:56.141 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:56.141 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:57.142 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:57.144 dimage_dual3.trace     status 0x02
+08:59:57.144 dimage_dual3.trace >>> REQUEST SENSE
+08:59:57.146 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:57.147 dimage_dual3.trace     status 0x00
+08:59:57.147 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:57.147 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:58.148 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:58.150 dimage_dual3.trace     status 0x02
+08:59:58.150 dimage_dual3.trace >>> REQUEST SENSE
+08:59:58.151 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:58.152 dimage_dual3.trace     status 0x00
+08:59:58.153 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:58.153 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:59.154 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:59:59.155 dimage_dual3.trace     status 0x02
+08:59:59.156 dimage_dual3.trace >>> REQUEST SENSE
+08:59:59.157 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+08:59:59.158 dimage_dual3.trace     status 0x00
+08:59:59.159 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+08:59:59.159 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+09:00:00.159 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:00:00.160 dimage_dual3.trace     status 0x02
+09:00:00.160 dimage_dual3.trace >>> REQUEST SENSE
+09:00:00.161 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:00:00.161 dimage_dual3.trace     status 0x00
+09:00:00.161 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+09:00:00.161 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+09:00:01.162 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:00:01.163 dimage_dual3.trace     status 0x02
+09:00:01.164 dimage_dual3.trace >>> REQUEST SENSE
+09:00:01.165 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:00:01.166 dimage_dual3.trace     status 0x00
+09:00:01.166 dimage_dual3.usb sense: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+09:00:01.166 dimage_dual3 wait_ready: MEDIUM ERROR: asc 0x80 ascq 0x02 (end of scan)
+09:00:02.167 dimage_dual3 scanner did not become ready [IO_ERROR]

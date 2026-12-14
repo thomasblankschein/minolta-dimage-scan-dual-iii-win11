@@ -1,0 +1,131 @@
+08:29:42.616 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+08:29:42.708 dimage_dual3.usb USB endpoints: bulk-out 0x01, bulk-in 0x83, int-in 0x82
+08:29:42.708 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+08:29:42.709 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+08:29:42.709 dimage_dual3.trace     status 0x00
+08:29:42.709 dimage_dual3 Inquiry: MINOLTA FS-V3 1.10
+08:29:42.710 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+08:29:42.710 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+08:29:42.711 dimage_dual3.trace     status 0x00
+08:29:42.711 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:29:42.711 dimage_dual3.trace     status 0x00
+08:29:43.711 dimage_dual3.trace >>> CDB 28 00 87 00 0a 0d 00 00 08 00  out=0 in=8
+08:29:43.712 dimage_dual3.trace     data-in 02 06 06 00 00 00 00 00
+08:29:43.712 dimage_dual3.trace     status 0x00
+08:29:43.712 dimage_dual3 frame info 02 06 06 00 00 00 00 00: holder Film holder (35mm strip), frame 6 of 6
+08:29:43.713 dimage_dual3 A film holder is inserted. SANE calibrates anyway; if scans show stripes or color casts, start without the film holder.
+08:29:43.713 dimage_dual3.trace >>> CDB 24 00 00 00 00 00 00 00 46 00  out=70 in=0
+08:29:43.713 dimage_dual3.trace     data-out 00 00 00 00 00 00 00 3e 00 00 0b 04 0b 04 00 00 00 00 00 00 00 00 00 00 04 7c 00 00 06 b4 80 80 ... (70 bytes)
+08:29:43.870 dimage_dual3.trace     status 0x00
+08:29:43.870 dimage_dual3.trace >>> CDB 28 00 60 00 0a 0d 00 00 20 00  out=0 in=32
+08:29:43.871 dimage_dual3.trace     data-in 0a 80 01 5a 02 1f 19 14 14 00 ff 00 ff 00 ff 00 00 00 00 00 00 ac 19 5d 0d c7 12 ff fd 02 00 00
+08:29:43.872 dimage_dual3.trace     status 0x00
+08:29:43.872 dimage_dual3 calibration format: CalibFormat(pixels=2688, bytes/ch=1, lines=30, channels=3, flags=0x02, ability1=0x1f, white=00ff/00ff/00ff, dark=0000/0000/0000)
+08:29:43.873 dimage_dual3 scanner says no calibration needed - skipped
+08:29:43.874 dimage_dual3.trace >>> CDB 31 02 00 00 00 00 00 00 00 00  out=0 in=0
+08:29:43.875 dimage_dual3.trace     status 0x00
+08:29:43.876 dimage_dual3.trace >>> CDB 28 00 87 00 0a 0d 00 00 08 00  out=0 in=8
+08:29:43.877 dimage_dual3.trace     data-in 02 06 06 00 00 1f 19 14
+08:29:43.878 dimage_dual3.trace     status 0x00
+08:29:43.879 dimage_dual3 frame info 02 06 06 00 00 1f 19 14: holder Film holder (35mm strip), frame 6 of 6
+08:29:43.879 dimage_dual3.trace >>> CDB 2a 00 87 00 0a 0d 00 00 08 00  out=8 in=0
+08:29:43.879 dimage_dual3.trace     data-out 02 01 00 00 00 00 00 00
+08:29:43.881 dimage_dual3.trace     status 0x00
+08:29:43.882 dimage_dual3.trace >>> CDB 28 00 87 00 0a 0d 00 00 08 00  out=0 in=8
+08:29:43.884 dimage_dual3.trace     data-in 02 01 06 00 00 00 00 00
+08:29:43.884 dimage_dual3.trace     status 0x00
+08:29:43.885 dimage_dual3 frame info 02 01 06 00 00 00 00 00: holder Film holder (35mm strip), frame 1 of 6
+08:29:43.885 dimage_dual3.trace >>> CDB 28 00 a0 00 0a 0d 00 00 01 00  out=0 in=1
+08:29:43.886 dimage_dual3.trace     data-in 01
+08:29:43.887 dimage_dual3.trace     status 0x00
+08:29:43.888 dimage_dual3 light status 1 (on)
+08:29:43.888 dimage_dual3.trace >>> CDB 24 00 00 00 00 00 00 00 46 00  out=70 in=0
+08:29:43.888 dimage_dual3.trace     data-out 00 00 00 00 00 00 00 3e 00 00 01 2c 01 2c 00 00 00 00 00 00 00 00 00 00 04 71 00 00 06 b1 80 80 ... (70 bytes)
+08:29:44.015 dimage_dual3.trace     status 0x00
+08:29:44.015 dimage_dual3.trace >>> CDB 28 00 a0 00 0a 0d 00 00 01 00  out=0 in=1
+08:29:44.016 dimage_dual3.trace     data-in 01
+08:29:44.016 dimage_dual3.trace     status 0x00
+08:29:44.016 dimage_dual3 light status 1 (on)
+08:29:44.016 dimage_dual3.trace >>> CDB 2a 00 83 00 00 00 00 00 12 00  out=18 in=0
+08:29:44.016 dimage_dual3.trace     data-out 04 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 04 00
+08:29:44.017 dimage_dual3.trace     status 0x00
+08:29:44.017 dimage_dual3.trace >>> CDB 2a 00 81 00 00 00 00 02 00 00  out=512 in=0
+08:29:44.017 dimage_dual3.trace     data-out 00 0a 15 18 1c 1f 22 24 27 29 2b 2d 2f 30 32 33 35 36 38 39 3b 3c 3d 3e 40 41 42 43 44 45 47 48 ... (512 bytes)
+08:29:44.024 dimage_dual3.trace     status 0x00
+08:29:44.024 dimage_dual3.trace >>> CDB 2a 00 81 00 00 01 00 02 00 00  out=512 in=0
+08:29:44.024 dimage_dual3.trace     data-out 00 0a 15 18 1c 1f 22 24 27 29 2b 2d 2f 30 32 33 35 36 38 39 3b 3c 3d 3e 40 41 42 43 44 45 47 48 ... (512 bytes)
+08:29:44.030 dimage_dual3.trace     status 0x00
+08:29:44.030 dimage_dual3.trace >>> CDB 2a 00 81 00 00 02 00 02 00 00  out=512 in=0
+08:29:44.031 dimage_dual3.trace     data-out 00 0a 15 18 1c 1f 22 24 27 29 2b 2d 2f 30 32 33 35 36 38 39 3b 3c 3d 3e 40 41 42 43 44 45 47 48 ... (512 bytes)
+08:29:44.037 dimage_dual3.trace     status 0x00
+08:29:44.037 dimage_dual3 scan: 300 dpi, color, 284 x 428 px, window tl=(0,0)
+08:29:44.037 dimage_dual3.trace >>> CDB 16 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:29:44.037 dimage_dual3.trace     status 0x00
+08:29:44.037 dimage_dual3.trace >>> CDB 1b 00 00 00 01 80 00 00 00 00  out=0 in=0
+08:29:44.266 dimage_dual3.trace     status 0x00
+08:29:44.266 dimage_dual3.trace >>> CDB 28 00 6c 00 0a 0d 00 00 18 00  out=0 in=24
+08:29:44.267 dimage_dual3.trace     data-in 00 78 00 01 00 00 85 56 00 5b 8d 80 00 25 00 15 00 02 00 00 00 00 00 00
+08:29:44.268 dimage_dual3.trace     status 0x00
+08:29:44.268 dimage_dual3 acceleration info: AccelInfo(total=120, stable=1, table_units=34134, base_units=6000000, start=37, target=21, ability=0, tables=2)
+08:29:44.273 dimage_dual3.trace >>> CDB 2a 00 6c 00 00 00 00 00 78 00  out=120 in=0
+08:29:44.273 dimage_dual3.trace     data-out 89 24 23 23 22 22 21 21 21 20 20 20 1f 1f 1f 1e 1e 1e 1d 1d 1d 1d 1c 1c 1c 1c 1b 1b 1b 1b 1b 1a ... (120 bytes)
+08:29:44.274 dimage_dual3.trace     status 0x00
+08:29:44.274 dimage_dual3.trace >>> CDB 28 00 6c 00 0a 0d 00 00 18 00  out=0 in=24
+08:29:44.275 dimage_dual3.trace     data-in 00 80 00 01 00 00 85 56 00 5b 8d 80 00 25 00 15 00 02 00 00 00 00 00 00
+08:29:44.275 dimage_dual3.trace     status 0x00
+08:29:44.275 dimage_dual3 acceleration info: AccelInfo(total=128, stable=1, table_units=34134, base_units=6000000, start=37, target=21, ability=0, tables=2)
+08:29:44.277 dimage_dual3.trace >>> CDB 2a 00 6c 00 00 01 00 00 80 00  out=128 in=0
+08:29:44.277 dimage_dual3.trace     data-out 6c 24 23 23 22 22 22 21 21 20 20 20 20 1f 1f 1f 1e 1e 1e 1d 1d 1d 1d 1d 1c 1c 1c 1c 1b 1b 1b 1b ... (128 bytes)
+08:29:44.278 dimage_dual3.trace     status 0x00
+08:29:44.278 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:45.269 dimage_dual3.trace     data-in 20 1c 1a 20 1c 1a 1f 1d 1a 1f 1d 1a 20 1c 1b 20 1c 1a 20 1d 1a 21 1d 1a 20 1d 1a 20 1d 1a 21 1d ... (27264 bytes)
+08:29:45.270 dimage_dual3.trace     status 0x00
+08:29:45.270 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:45.496 dimage_dual3.trace     data-in 44 49 47 50 54 53 4a 4b 4c 48 4b 4a 3e 3f 40 2e 2e 2f 29 26 2b 37 35 38 92 93 96 d2 d5 db d6 d9 ... (27264 bytes)
+08:29:45.496 dimage_dual3.trace     status 0x00
+08:29:45.497 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:45.718 dimage_dual3.trace     data-in 41 48 49 47 4c 4c 49 4d 4d 48 4d 4d 48 4c 4e 36 3a 3d 29 28 2c 41 40 42 9d a0 a2 d3 d7 dc d6 d9 ... (27264 bytes)
+08:29:45.719 dimage_dual3.trace     status 0x00
+08:29:45.719 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:45.947 dimage_dual3.trace     data-in 45 4d 4c 4a 50 50 4d 51 52 48 4c 4d 3c 3e 40 2d 2f 31 29 27 2b 49 45 49 a6 a7 aa d4 d8 dd d6 d9 ... (27264 bytes)
+08:29:45.948 dimage_dual3.trace     status 0x00
+08:29:45.948 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:46.168 dimage_dual3.trace     data-in 3f 43 43 41 44 42 4c 50 50 4a 4f 4e 39 3e 3e 2a 2b 2d 2a 27 2c 52 50 53 b1 b2 b6 d4 d8 dd d6 d9 ... (27264 bytes)
+08:29:46.169 dimage_dual3.trace     status 0x00
+08:29:46.169 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:46.397 dimage_dual3.trace     data-in 45 49 4a 4a 4e 4e 4f 53 53 4c 50 51 38 3b 3c 29 27 2a 2a 27 2c 5c 5d 5f bd c1 c4 d4 d8 dd d6 d9 ... (27264 bytes)
+08:29:46.398 dimage_dual3.trace     status 0x00
+08:29:46.398 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:46.618 dimage_dual3.trace     data-in 48 4c 4b 4e 52 52 4e 51 52 47 4b 4c 32 34 35 28 25 29 2b 27 2d 64 64 68 c6 c9 cf d4 d8 dd d6 d9 ... (27264 bytes)
+08:29:46.619 dimage_dual3.trace     status 0x00
+08:29:46.619 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:46.846 dimage_dual3.trace     data-in 45 4a 49 4b 4e 4d 4a 4d 4c 47 4b 4b 32 33 34 28 26 29 2b 29 2d 6c 6d 6f ce d1 d6 d4 d8 dd d6 d9 ... (27264 bytes)
+08:29:46.847 dimage_dual3.trace     status 0x00
+08:29:46.847 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:47.068 dimage_dual3.trace     data-in 46 4b 4b 4b 4e 4d 4a 4e 4e 43 48 48 30 31 33 29 27 2b 2e 2d 30 83 86 88 d2 d6 dc d5 d8 dd d6 d9 ... (27264 bytes)
+08:29:47.069 dimage_dual3.trace     status 0x00
+08:29:47.069 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:47.297 dimage_dual3.trace     data-in 48 4d 4c 4b 50 4f 4c 50 50 49 4d 4e 33 34 36 2a 27 2b 31 30 33 99 9d 9f d2 d7 dd d5 d9 de d6 d9 ... (27264 bytes)
+08:29:47.298 dimage_dual3.trace     status 0x00
+08:29:47.298 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:47.519 dimage_dual3.trace     data-in 4a 4e 4e 49 4c 4c 4b 4f 4e 3e 41 42 2b 2b 2d 29 27 2c 33 32 35 a3 a7 a9 d3 d7 dd d5 d9 de d6 d9 ... (27264 bytes)
+08:29:47.520 dimage_dual3.trace     status 0x00
+08:29:47.521 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:47.747 dimage_dual3.trace     data-in 4b 50 50 49 4d 4c 45 48 48 3d 3f 40 2d 2d 2f 2a 27 2b 36 34 38 b1 b2 b6 d3 d7 dd d5 d9 de d6 d9 ... (27264 bytes)
+08:29:47.748 dimage_dual3.trace     status 0x00
+08:29:47.748 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 6a 80 00  out=0 in=27264
+08:29:47.968 dimage_dual3.trace     data-in 49 4d 4d 49 4c 4c 48 4c 4c 3c 40 41 2d 2d 2f 2a 27 2c 39 37 3b ba bc c0 d3 d8 dd d5 d9 dd d6 d9 ... (27264 bytes)
+08:29:47.969 dimage_dual3.trace     status 0x00
+08:29:47.969 dimage_dual3.trace >>> CDB 28 00 00 00 0a 0d 00 27 f0 00  out=0 in=10224
+08:29:48.052 dimage_dual3.trace     data-in 44 48 46 3e 40 3f 3f 41 41 39 3d 3d 2c 2d 2f 2a 27 2b 54 55 54 cb cf d5 d3 d8 de d5 d9 de d6 d9 ... (10224 bytes)
+08:29:48.053 dimage_dual3.trace     status 0x00
+08:29:48.053 dimage_dual3.trace >>> CDB 31 02 00 00 00 00 00 00 00 00  out=0 in=0
+08:29:48.055 dimage_dual3.trace     status 0x00
+08:29:48.055 dimage_dual3.trace >>> CDB 17 00 00 00 00 00 00 00 00 00  out=0 in=0
+08:29:48.056 dimage_dual3.trace     status 0x08
+08:29:48.056 dimage_dual3.trace     busy - resending
+08:29:48.056 dimage_dual3.trace     status 0x08
+08:29:48.056 dimage_dual3.trace     busy - resending
+08:29:48.057 dimage_dual3.trace     status 0x08
+08:29:48.057 dimage_dual3.trace     busy - resending
+08:29:48.057 dimage_dual3 release unit failed: max retry count reached: I/O error

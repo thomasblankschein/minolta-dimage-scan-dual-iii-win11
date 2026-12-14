@@ -1,0 +1,5 @@
+12:38:40.454 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+12:38:40.547 dimage_dual3.usb USB endpoints: bulk-out 0x01, bulk-in 0x83, int-in 0x82
+12:38:40.548 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+12:38:41.554 dimage_dual3.trace     data read failed: bulk read timeout
+12:38:41.554 dimage_dual3.trace     no data arrived - resending

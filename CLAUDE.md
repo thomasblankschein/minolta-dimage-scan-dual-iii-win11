@@ -167,6 +167,62 @@ README test procedure, steps 1–4 passed:
   the first scan played a part (no evidence either way). Hardware tests
   from README step 5 on are blocked until the unit accepts a holder
   again (repair/cleaning, or a second unit).
+* The owner remembers that under Windows XP with Minolta's driver the
+  LED blinked until the host connected, and only then was a holder pulled
+  in. So `calibrate` was run (no holder, 10:43; log `2b-calib.txt`): the
+  calibration format now says **flags=0x01** (morning: 0x02), so for the
+  first time the host calibration path ran: READ 0x66 dark data (241920
+  bytes) timed out twice (30 s each). Meanwhile the unit made the loud
+  noise again and the LED blinked **5× fast, pause, 5× fast**; the run
+  was stopped. Reading: the unit's own power-on init/calibration now
+  fails (LED blinks after power-on, flags changed 0x02 → 0x01), and any
+  mechanical move makes the noise → mechanics (carriage/holder drive)
+  most likely. The 5-blink pattern is presumably a firmware error code
+  (meaning unknown). Do not keep sending moving commands to this unit.
+* Retry at 10:54 after the owner found the transport motor moving
+  freely (log `2c-calib.txt`): unit ready, SET WINDOW ok, calibration
+  format again flags=0x01 (raw `0a 80 01 5a 01 1f ...`), READ 0x66 got no
+  data. The owner switched the unit off after ~18 s. Right after the next
+  power-on the LED already shows the 5-blink code although TUR is good →
+  the unit's own power-on self test fails with no host involved.
+* Third try at 10:58 (log `2d-calib.txt`, owner did not switch off):
+  same flags=0x01; READ 0x66 timed out 3× 30 s, no data, no status.
+  Afterwards the unit no longer accepted any CDB (bulk-OUT write timeout
+  on INQUIRY) → firmware hung, power cycle needed. The owner reports three
+  motors: holder transport (coarse), carriage during scan (fine), and
+  focus (moves the scan unit); the transport motor moves freely by hand.
+  The noise comes from the **carriage (fine) motor running against its
+  end stop** → its home/limit sensor is presumably not seen (dirty or bent
+  flag, loose connector, failed photo interrupter). Not a host problem.
+* Fourth try at 12:33 (log `2e-calib.txt`): same pattern (flags=0x01,
+  READ 0x66 timeout 30 s); 15 s into the resend a pipe error, then the
+  device vanished from USB ("No such device") because the owner switched
+  the scanner off (no self-reset).
+* Further tries 12:36–12:48 and 17:25–17:29 (logs `2f`–`2x-calib.txt`): identical every
+  time (flags=0x01, READ 0x66 never delivers data; run ends when the
+  scanner is switched off). Killing the host process while READ 0x66 is
+  pending leaves the firmware stuck: the next INQUIRY times out
+  (`2h-calib.txt`) until the scanner is power-cycled.
+* Opened unit (12:50): the carriage motor is a **Mitsumi M42SP-4NP**
+  stepper (42 mm can-stack, label "6Ω", 4 wires → bipolar, two coils). It **vibrates instead of
+  turning**. Revised reading: the noise is the stepper stalling, not
+  necessarily an end stop; typical causes are one open phase (coil,
+  wire, connector), a failed driver stage on the board, or mechanics too
+  stiff for the motor. Next: measure the coil resistances, run the motor
+  unloaded.
+* The motor got **extremely hot while standing still** (scanner powered,
+  no host command running). Points to a constant DC current through a
+  coil: shorted driver stage on the board (most likely) or shorted
+  winding. Owner told to keep the scanner unpowered.
+* Possible replacement: Mitsumi datasheet M42SP-5/-5K (alldatasheet
+  1246823): 24 V, constant-current bipolar, 7.5°/step, 6.3/6.2 Ω/phase,
+  800/850 mA peak, flange holes 2× Ø3.5 at 49.5 mm, R21 body. Electrically
+  close to the -4NP label (6 Ω); mechanical fit (shaft, pinion, height)
+  and the -4NP step angle still to be checked on the original.
+  Current-production candidate: **NMB PM42L-048-HHC9** (DigiKey datasheet):
+  24 V bipolar constant current, 600 mA, 7 Ω, 7.5°, Ø42, flange 2× Ø3.5
+  at 49.5 mm, shaft Ø3 × 12 mm, body 22.2 mm, 300 mm fly leads (no
+  connector) — same mounting pattern as the M42SP-5.
 
 ## Open points (next steps)
 
@@ -200,6 +256,8 @@ README test procedure, steps 1–4 passed:
 * On hardware always use `--log FILE` (global option, before the command):
   it records every CDB, data excerpt, status and sense with timestamps.
   Ask the owner for the log file when something fails.
+* The hardware logs named in this file (`1-info.txt` … `4b-scan.txt`,
+  2026-12-14) are kept in `logs/`.
 * If the scanner hangs: Ctrl+C, power-cycle the scanner.
 
 ## Conventions

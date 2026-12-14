@@ -1,0 +1,81 @@
+09:41:30.896 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+09:41:31.042 dimage_dual3.usb USB endpoints: bulk-out 0x01, bulk-in 0x83, int-in 0x82
+09:41:31.043 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+09:41:31.044 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+09:41:31.044 dimage_dual3.trace     status 0x00
+09:41:31.044 dimage_dual3 Inquiry: MINOLTA FS-V3 1.10
+09:41:31.044 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+09:41:31.045 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+09:41:31.050 dimage_dual3.trace     status 0x00
+09:41:31.050 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:31.051 dimage_dual3.trace     status 0x02
+09:41:31.051 dimage_dual3.trace >>> REQUEST SENSE
+09:41:31.051 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:31.051 dimage_dual3.trace     status 0x00
+09:41:31.051 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:31.052 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:32.052 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:32.053 dimage_dual3.trace     status 0x02
+09:41:32.053 dimage_dual3.trace >>> REQUEST SENSE
+09:41:32.053 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:32.054 dimage_dual3.trace     status 0x00
+09:41:32.054 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:32.054 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:33.054 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:33.056 dimage_dual3.trace     status 0x02
+09:41:33.056 dimage_dual3.trace >>> REQUEST SENSE
+09:41:33.058 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:33.059 dimage_dual3.trace     status 0x00
+09:41:33.059 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:33.059 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:34.060 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:34.060 dimage_dual3.trace     status 0x02
+09:41:34.060 dimage_dual3.trace >>> REQUEST SENSE
+09:41:34.061 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:34.061 dimage_dual3.trace     status 0x00
+09:41:34.061 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:34.061 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:35.062 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:35.062 dimage_dual3.trace     status 0x02
+09:41:35.063 dimage_dual3.trace >>> REQUEST SENSE
+09:41:35.063 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:35.063 dimage_dual3.trace     status 0x00
+09:41:35.063 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:35.063 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:36.064 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:36.065 dimage_dual3.trace     status 0x02
+09:41:36.065 dimage_dual3.trace >>> REQUEST SENSE
+09:41:36.066 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:36.066 dimage_dual3.trace     status 0x00
+09:41:36.066 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:36.066 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:37.067 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:37.067 dimage_dual3.trace     status 0x02
+09:41:37.068 dimage_dual3.trace >>> REQUEST SENSE
+09:41:37.068 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:37.068 dimage_dual3.trace     status 0x00
+09:41:37.068 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:37.068 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:38.069 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:38.070 dimage_dual3.trace     status 0x02
+09:41:38.070 dimage_dual3.trace >>> REQUEST SENSE
+09:41:38.071 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:38.071 dimage_dual3.trace     status 0x00
+09:41:38.072 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:38.072 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:39.072 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:39.073 dimage_dual3.trace     status 0x02
+09:41:39.073 dimage_dual3.trace >>> REQUEST SENSE
+09:41:39.073 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:39.073 dimage_dual3.trace     status 0x00
+09:41:39.074 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:39.074 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:40.074 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+09:41:40.075 dimage_dual3.trace     status 0x02
+09:41:40.075 dimage_dual3.trace >>> REQUEST SENSE
+09:41:40.076 dimage_dual3.trace     sense f0 00 43 00 00 00 00 0e 00 00 00 00 80 02 00 00 00 00 00 00 00 00
+09:41:40.077 dimage_dual3.trace     status 0x00
+09:41:40.077 dimage_dual3.usb sense: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:40.077 dimage_dual3 wait_ready: MEDIUM ERROR: ADF cover open (end of scan)
+09:41:41.078 dimage_dual3 scanner did not become ready: MEDIUM ERROR: ADF cover open (end of scan) [COVER_OPEN]
+09:41:41.078 dimage_dual3 Check the film holder: push it fully in or take it out, close the door, then power-cycle the scanner.

@@ -1,0 +1,30 @@
+12:47:14.903 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+12:47:15.001 dimage_dual3.usb USB endpoints: bulk-out 0x01, bulk-in 0x83, int-in 0x82
+12:47:15.001 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+12:47:15.002 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+12:47:15.003 dimage_dual3.trace     status 0x00
+12:47:15.003 dimage_dual3 Inquiry: MINOLTA FS-V3 1.10
+12:47:15.003 dimage_dual3.trace >>> CDB 12 00 00 00 60 00 00 00 00 00  out=0 in=96
+12:47:15.004 dimage_dual3.trace     data-in 06 80 02 42 5b 00 00 00 4d 49 4e 4f 4c 54 41 20 46 53 2d 56 33 20 20 20 20 20 20 20 20 20 20 20 ... (96 bytes)
+12:47:15.004 dimage_dual3.trace     status 0x00
+12:47:15.004 dimage_dual3.trace >>> CDB 00 00 00 00 00 00 00 00 00 00  out=0 in=0
+12:47:15.004 dimage_dual3.trace     status 0x00
+12:47:16.005 dimage_dual3.trace >>> CDB 28 00 87 00 0a 0d 00 00 08 00  out=0 in=8
+12:47:16.005 dimage_dual3.trace     data-in ff 80 02 42 00 00 00 00
+12:47:16.005 dimage_dual3.trace     status 0x00
+12:47:16.005 dimage_dual3 frame info ff 80 02 42 00 00 00 00: holder empty, frame 128 of 2
+12:47:16.006 dimage_dual3.trace >>> CDB 24 00 00 00 00 00 00 00 46 00  out=70 in=0
+12:47:16.006 dimage_dual3.trace     data-out 00 00 00 00 00 00 00 3e 00 00 0b 04 0b 04 00 00 00 00 00 00 00 00 00 00 04 7c 00 00 06 b4 80 80 ... (70 bytes)
+12:47:16.163 dimage_dual3.trace     status 0x00
+12:47:16.163 dimage_dual3.trace >>> CDB 28 00 60 00 0a 0d 00 00 20 00  out=0 in=32
+12:47:16.164 dimage_dual3.trace     data-in 0a 80 01 5a 01 1f 00 00 00 00 ff 00 ff 00 ff 00 00 00 00 00 00 ff ff ff ff ff ff ff fd 02 00 00
+12:47:16.165 dimage_dual3.trace     status 0x00
+12:47:16.165 dimage_dual3 calibration format: CalibFormat(pixels=2688, bytes/ch=1, lines=30, channels=3, flags=0x01, ability1=0x1f, white=00ff/00ff/00ff, dark=0000/0000/0000)
+12:47:16.165 dimage_dual3.trace >>> CDB 28 00 66 00 0a 0d 03 b1 00 00  out=0 in=241920
+12:47:46.168 dimage_dual3.trace     data read failed: bulk read timeout
+12:47:46.169 dimage_dual3.trace     no data arrived - resending
+12:48:16.170 dimage_dual3.trace     data read failed: bulk read timeout
+12:48:16.171 dimage_dual3.trace     no data arrived - resending
+12:48:46.172 dimage_dual3.trace     data read failed: bulk read timeout
+12:48:46.172 dimage_dual3.trace     no data arrived - resending
+12:48:46.172 dimage_dual3 max retry count reached: I/O error [IO_ERROR]

@@ -1,0 +1,3 @@
+12:46:42.588 dimage_dual3 dimage-dual3 0.1.0, Python 3.13.14, win32
+12:46:42.682 dimage_dual3 Scanner 0686:400d not found. Is it switched on, connected and bound to WinUSB (Zadig)? [NOT_FOUND]
+12:46:42.682 dimage_dual3 See README, section 'Install the WinUSB driver'.
