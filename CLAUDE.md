@@ -152,6 +152,21 @@ README test procedure, steps 1–4 passed:
   III this code means a holder/door problem. Sense table now has all
   avision.c 0x80 codes; `wait_ready` reports the last sense; the CLI
   prints a holder hint for COVER_OPEN.
+* **Holder rejected** (same day, ~09:45): without a holder the unit is
+  ready (TUR good, READ 0x87 = `ff 80 02 42 ...`, lamp 1). Any holder
+  pushed in (35 mm strip holder empty or with film, slide holder, every
+  orientation) is pulled in and pushed partly out again; the LED blinks and
+  TUR answers 0x80/0x02 "cover open" with holder type still 0xFF. In the
+  morning the same strip holder was accepted (`02 06 06 ...`). Only
+  read-only commands were sent while this happened, so it looks like a
+  scanner-side (mechanics/sensor) problem, possibly linked to the noise at
+  the end of the first scan. Nothing visible in the slot; the unit also
+  rejects every holder with **USB unplugged** (power only, after a full
+  power disconnect), so this is a hardware fault independent of the host.
+  Open question: whether the GO HOME + RELEASE-while-busy at the end of
+  the first scan played a part (no evidence either way). Hardware tests
+  from README step 5 on are blocked until the unit accepts a holder
+  again (repair/cleaning, or a second unit).
 
 ## Open points (next steps)
 
