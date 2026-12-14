@@ -176,7 +176,10 @@ Tests: `python -m pytest tests` (the C comparison needs `gcc`).
 
 ## License
 
-GPL-2.0-or-later, see `COPYING`. Derived from `backend/avision.c` of SANE
+This program is licensed under the **GNU General Public License, version 2
+or (at your option) any later version** (GPL-2.0-or-later); the full text
+is in [`LICENSE`](LICENSE). This license is required because the code is
+derived from `backend/avision.c` of SANE
 (Copyright 1999–2015 René Rebe, Meino Christian Cramer, Jose Paulo
 Moitinho de Almeida, Mike Kelly and other SANE contributors). The SANE
 linking exception does not apply to this standalone program.
