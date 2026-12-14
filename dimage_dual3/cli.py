@@ -49,23 +49,23 @@ def open_scanner(args, calibrate=True):
     if args.simulate:
         from .simulator import SimulatedScanner
         transport = SimulatedScanner()
-        _say("*** Simulator - kein echter Scanner ***")
+        _say("*** Simulator - no real scanner ***")
     else:
         transport = UsbTransport()
     s = DualIII(transport, progress=_say)
     s.open()
-    _say("Scanner: %s %s (Firmware %s), %d dpi optisch" % (
+    _say("Scanner: %s %s (firmware %s), %d dpi optical" % (
         s.inq.vendor, s.inq.model, s.inq.revision, s.inq.optical_res))
-    _say("Filmhalter: %s%s" % (
+    _say("Film holder: %s%s" % (
         s.holder_name(),
         "" if s.holder_type == 0xFF else
-        ", Bild %d von %d" % (s.current_frame, s.frame_count)))
+        ", frame %d of %d" % (s.current_frame, s.frame_count)))
     if calibrate and not args.no_calibrate:
         if s.holder_type != 0xFF:
-            log.warning("Ein Filmhalter steckt im Scanner. SANE kalibriert "
-                        "trotzdem; falls die Scans Streifen oder Farbstiche "
-                        "zeigen, ohne Filmhalter starten.")
-        _say("Kalibrierung ...")
+            log.warning("A film holder is inserted. SANE calibrates "
+                        "anyway; if scans show stripes or color casts, "
+                        "start without the film holder.")
+        _say("Calibrating ...")
         s.calibrate()
     return s
 
@@ -73,7 +73,7 @@ def open_scanner(args, calibrate=True):
 def parse_area(text):
     parts = [float(v) for v in text.replace(";", ",").split(",")]
     if len(parts) != 4:
-        raise argparse.ArgumentTypeError("Bereich: x1,y1,x2,y2 in mm")
+        raise argparse.ArgumentTypeError("area: x1,y1,x2,y2 in mm")
     return parts
 
 
@@ -84,7 +84,7 @@ def build_settings(args, frame=None):
         exposure = (args.exposure,) * 3
     for e in exposure:
         if not 0 <= e <= 1000:
-            raise SystemExit("Belichtung muss zwischen 0 und 1000 liegen")
+            raise SystemExit("exposure must be between 0 and 1000")
     st = ScanSettings(resolution=args.resolution, mode=args.mode,
                       exposure=exposure, multisample=args.multisample,
                       quality_scan=not args.fast, preview=args.preview,
@@ -124,10 +124,10 @@ def cmd_info(args):
     with s:
         for line in s.inq.summary():
             _say(line)
-        _say("Filmhalter-Rohdaten: %s" % s.get_frame_info().hex(" "))
+        _say("Film holder raw data: %s" % s.get_frame_info().hex(" "))
         if s.inq.light_control:
             st = s.read(0xA0, 1)[0]
-            _say("Lampenstatus: %d" % st)
+            _say("Lamp status: %d" % st)
         _say("Inquiry (hex): %s" % s.inq.raw.hex(" "))
 
 
@@ -135,29 +135,29 @@ def cmd_calibrate(args):
     args.no_calibrate = False
     s = open_scanner(args, calibrate=True)
     with s:
-        _say("Kalibrierung fertig.")
+        _say("Calibration done.")
 
 
 def cmd_frame(args):
     s = open_scanner(args, calibrate=False)
     with s:
         s.set_frame(args.number)
-        _say("Bild %d angefahren." % args.number)
+        _say("Moved to frame %d." % args.number)
 
 
 def cmd_eject(args):
     s = open_scanner(args, calibrate=False)
     with s:
         s.eject()
-        _say("Filmhalter ausgeworfen.")
+        _say("Film holder ejected.")
 
 
 def cmd_focus(args):
     s = open_scanner(args, calibrate=False)
     with s:
-        _say("EXPERIMENTELL: Fokus auf %+d setzen" % args.position)
+        _say("EXPERIMENTAL: setting focus to %+d" % args.position)
         s.move_focus(args.position)
-        _say("Fokus gesetzt.")
+        _say("Focus set.")
 
 
 def cmd_scan(args):
@@ -166,23 +166,23 @@ def cmd_scan(args):
         if args.all_frames:
             s.get_frame_info()
             if s.holder_type == 0xFF:
-                raise ScannerError("kein Filmhalter eingelegt", "NO_DOCS")
+                raise ScannerError("no film holder inserted", "NO_DOCS")
             frames = list(range(1, s.frame_count + 1))
         else:
             frames = [args.frame]
         for index, frame in enumerate(frames, 1):
             st = build_settings(args, frame)
             if frame is not None:
-                _say("Bild %d anfahren ..." % frame)
+                _say("Moving to frame %d ..." % frame)
                 s.set_frame(frame)
                 st.frame = None  # already there
             if args.autofocus:
-                _say("EXPERIMENTELL: Autofokus ...")
+                _say("EXPERIMENTAL: autofocus ...")
                 best, _ = s.autofocus(st, coarse=args.af_coarse,
                                       fine=args.af_fine)
-                _say("Bester Fokus: %+d" % best)
+                _say("Best focus: %+d" % best)
             elif args.focus is not None:
-                _say("EXPERIMENTELL: Fokus %+d" % args.focus)
+                _say("EXPERIMENTAL: focus %+d" % args.focus)
                 s.move_focus(args.focus)
             t0 = time.time()
             last = [0.0]
@@ -190,11 +190,11 @@ def cmd_scan(args):
             def progress(done, total):
                 if time.time() - last[0] > 1 or done >= total:
                     last[0] = time.time()
-                    print("\r  %3d %%  (%d/%d Zeilen)" % (
+                    print("\r  %3d %%  (%d/%d lines)" % (
                         100 * done // max(1, total), done, total),
                         end="", flush=True)
-            _say("Scanne%s ..." % ("" if frame is None else
-                                   " Bild %d" % frame))
+            _say("Scanning%s ..." % ("" if frame is None else
+                                     " frame %d" % frame))
             img, g = s.scan(st, on_lines=progress)
             print()
             path = output_name(args.output, frame, index)
@@ -203,7 +203,7 @@ def cmd_scan(args):
                         str(e) for e in st.exposure), st.gamma))
             save_tiff(path, img, g.xres, invert=args.invert,
                       compress=args.compress, meta=meta)
-            _say("Gespeichert: %s (%d x %d px, %d bit, %.0f s)" % (
+            _say("Saved: %s (%d x %d px, %d bit, %.0f s)" % (
                 path, img.shape[1], img.shape[0], g.depth,
                 time.time() - t0))
 
@@ -211,75 +211,75 @@ def cmd_scan(args):
 def main(argv=None):
     p = argparse.ArgumentParser(
         prog="dimage-dual3",
-        description="Minolta Dimage Scan Dual III unter Windows (WinUSB/"
-                    "libusb). Abgeleitet vom SANE-avision-Backend (GPL-2+).")
+        description="Minolta Dimage Scan Dual III on Windows (WinUSB/"
+                    "libusb). Derived from the SANE avision backend (GPL-2+).")
     p.add_argument("--version", action="version",
                    version="%(prog)s " + __version__)
     p.add_argument("--debug", action="store_true",
-                   help="ausführliche Meldungen")
-    p.add_argument("--log", metavar="DATEI",
-                   help="USB-Mitschnitt und Debug-Log in DATEI schreiben")
+                   help="verbose messages")
+    p.add_argument("--log", metavar="FILE",
+                   help="write a USB trace and debug log to FILE")
     p.add_argument("--simulate", action="store_true",
-                   help="ohne Hardware gegen einen simulierten Scanner laufen")
+                   help="run against a simulated scanner, without hardware")
     p.add_argument("--no-calibrate", action="store_true",
-                   help="Kalibrierung beim Start überspringen")
+                   help="skip the calibration at start")
     sub = p.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("info", help="Scanner-Daten anzeigen (ohne Kalibrierung)")
-    sub.add_parser("calibrate", help="nur kalibrieren (ohne Filmhalter!)")
-    f = sub.add_parser("frame", help="Bild N des Filmhalters anfahren")
+    sub.add_parser("info", help="show scanner data (no calibration)")
+    sub.add_parser("calibrate", help="calibrate only (without film holder!)")
+    f = sub.add_parser("frame", help="move the film holder to frame N")
     f.add_argument("number", type=int)
-    sub.add_parser("eject", help="Filmhalter auswerfen")
-    fo = sub.add_parser("focus", help="EXPERIMENTELL: Fokus setzen "
-                        "(-200..200, Dual-IV-Befehl)")
+    sub.add_parser("eject", help="eject the film holder")
+    fo = sub.add_parser("focus", help="EXPERIMENTAL: set the focus "
+                        "(-200..200, Dual IV command)")
     fo.add_argument("position", type=int)
 
-    sc = sub.add_parser("scan", help="scannen und als TIFF speichern")
+    sc = sub.add_parser("scan", help="scan and save as TIFF")
     sc.add_argument("-o", "--output", default="scan-{date}-{frame}.tif",
-                    help="Dateiname; Platzhalter {frame}, {n}, {date} "
-                         "(Standard: %(default)s)")
+                    help="file name; placeholders {frame}, {n}, {date} "
+                         "(default: %(default)s)")
     sc.add_argument("-r", "--resolution", type=int,
-                    help="dpi (Standard: optische Auflösung, 2820)")
+                    help="dpi (default: optical resolution, 2820)")
     sc.add_argument("-m", "--mode",
                     choices=["gray", "gray12", "gray16", "color", "color12",
                              "color16"],
-                    help="Farbmodus (Standard: color; 16 bit: color16)")
+                    help="color mode (default: color; 16 bit: color16)")
     g = sc.add_mutually_exclusive_group()
-    g.add_argument("--frame", type=int, help="Bild N scannen")
+    g.add_argument("--frame", type=int, help="scan frame N")
     g.add_argument("--all-frames", action="store_true",
-                   help="alle Bilder des Halters nacheinander scannen")
+                   help="scan all frames of the holder one after the other")
     sc.add_argument("--area", type=parse_area, metavar="X1,Y1,X2,Y2",
-                    help="Scanbereich in mm (Standard: ganzes Bild)")
+                    help="scan area in mm (default: whole frame)")
     e = sc.add_mutually_exclusive_group()
     e.add_argument("--exposure", type=int, default=100,
-                   help="Belichtung in %% (0..1000, Standard 100)")
+                   help="exposure in %% (0..1000, default 100)")
     e.add_argument("--exposure-rgb", type=int, nargs=3, metavar=("R", "G",
                                                                  "B"),
-                   help="Belichtung je Kanal in %% (Erweiterung; SANE "
-                        "setzt alle drei gleich)")
+                   help="exposure per channel in %% (extension; SANE "
+                        "sets all three the same)")
     sc.add_argument("--multisample", action="store_true",
-                    help="Mehrfachabtastung (Bit wie SANE, ungetestet)")
+                    help="multi-sampling (bit as in SANE, untested)")
     sc.add_argument("--gamma", type=float, default=2.22,
-                    help="Gamma der Scanner-Tabelle (Standard 2.22 wie "
-                         "SANE; 1.0 = linear)")
+                    help="gamma of the scanner table (default 2.22 as "
+                         "in SANE; 1.0 = linear)")
     sc.add_argument("--brightness", type=float, default=0.0,
-                    help="Helligkeit -100..100 (über die Gammatabelle)")
+                    help="brightness -100..100 (via the gamma table)")
     sc.add_argument("--contrast", type=float, default=0.0,
-                    help="Kontrast -100..100 (über die Gammatabelle)")
+                    help="contrast -100..100 (via the gamma table)")
     sc.add_argument("--invert", action="store_true",
-                    help="Bild invertieren (einfache Negativ-Umkehr, "
-                         "ohne Maskenkorrektur)")
+                    help="invert the image (simple negative inversion, "
+                         "no orange mask correction)")
     sc.add_argument("--preview", action="store_true",
-                    help="Preview-Bit setzen (schneller, gröber)")
+                    help="set the preview bit (faster, coarser)")
     sc.add_argument("--fast", action="store_true",
-                    help="Quality-Scan-Bit nicht setzen")
+                    help="do not set the quality scan bit")
     sc.add_argument("--compress", action="store_true",
-                    help="TIFF verlustfrei komprimieren (zlib)")
+                    help="compress the TIFF losslessly (zlib)")
     fg = sc.add_mutually_exclusive_group()
     fg.add_argument("--focus", type=int,
-                    help="EXPERIMENTELL: Fokusposition vor dem Scan")
+                    help="EXPERIMENTAL: focus position before the scan")
     fg.add_argument("--autofocus", action="store_true",
-                    help="EXPERIMENTELL: Autofokus vor dem Scan")
+                    help="EXPERIMENTAL: autofocus before the scan")
     sc.add_argument("--af-coarse", type=int, default=20,
                     help=argparse.SUPPRESS)
     sc.add_argument("--af-fine", type=int, default=4,
@@ -296,11 +296,11 @@ def main(argv=None):
     except ScannerError as e:
         log.error("%s [%s]", e, e.kind)
         if e.kind == "NOT_FOUND":
-            log.error("Siehe README, Abschnitt 'WinUSB-Treiber "
-                      "installieren'.")
+            log.error("See README, section 'Install the WinUSB "
+                      "driver'.")
         return 2
     except KeyboardInterrupt:
-        log.error("abgebrochen")
+        log.error("cancelled")
         return 130
     return 0
 

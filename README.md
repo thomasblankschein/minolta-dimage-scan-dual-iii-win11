@@ -1,182 +1,182 @@
-# dimage-dual3: Minolta Dimage Scan Dual III unter Windows 11
+# dimage-dual3: Minolta Dimage Scan Dual III on Windows 11
 
-Ein Scan-Programm für den Filmscanner **Minolta Dimage Scan Dual III**
-(USB-ID `0686:400d`, SCSI-Kennung `MINOLTA FS-V3`) unter Windows 11 x64.
-Es ist eine Portierung des Dual-III-Pfads aus dem SANE-Backend `avision`
-(`backend/avision.c`, GPL-2.0-or-later) nach Python.
+A scanning tool for the **Minolta Dimage Scan Dual III** film scanner
+(USB ID `0686:400d`, SCSI ID `MINOLTA FS-V3`) on Windows 11 x64.
+It is a Python port of the Dual III path of the SANE `avision` backend
+(`backend/avision.c`, GPL-2.0-or-later).
 
-Es ist **kein Kernel-Treiber**. Windows bindet den Scanner an den
-mitgelieferten Microsoft-Treiber **WinUSB**, und das Programm spricht über
-libusb direkt mit dem Gerät, genau wie SANE unter Linux.
+It is **not a kernel driver**. Windows binds the scanner to Microsoft's
+built-in **WinUSB** driver, and the tool talks to the device directly
+through libusb, just as SANE does on Linux.
 
-> **Status: auf echter Hardware ungetestet.** Das Protokoll stammt aus dem
-> SANE-Backend, in dem der Dual III als „good“ geführt wird. Die
-> Datenroutinen (Kalibrierung, Gammatabelle, Motor-Beschleunigungstabelle,
-> SET-WINDOW-Block) sind per Test byte-genau gegen den originalen C-Code
-> geprüft. Der Gesamtablauf läuft gegen einen simulierten Scanner. Ob der
-> echte Scanner so antwortet, zeigt erst der Testablauf unten.
+> **Status: untested on real hardware.** The protocol comes from the SANE
+> backend, which lists the Dual III as "good". The data routines
+> (calibration, gamma table, motor acceleration table, SET WINDOW block)
+> are tested byte for byte against the original C code. The whole flow runs
+> against a simulated scanner. Whether the real scanner answers the same
+> way will only show with the test procedure below.
 
-## Was geht
+## Features
 
-| Funktion | Quelle | Status |
+| Feature | Source | Status |
 |---|---|---|
-| Erkennung, Initialisierung, Lampe | SANE (`attach`, `sane_open`, `wait_4_light`) | portiert |
-| Kalibrierung (Dunkel-/Weißabgleich) beim Start | SANE (`normal_calibration`) | portiert, gegen C geprüft |
-| Bild anfahren (Filmstreifen 1–6, Dias 1–4) | SANE (`set_frame`) | portiert |
-| Filmhalter auswerfen | SANE (`set_frame(0xff)`), Ersatz `OBJECT POSITION 0x00` | portiert, für den Dual III in SANE nicht als Option freigeschaltet |
-| Belichtung 0–1000 % | SANE (Fensterfeld) | portiert; je Kanal getrennt ist eine Erweiterung |
-| Scan 8/16 bit Farbe oder Graustufen, beliebige dpi bis 2820, Ausschnitt | SANE (`set_window`, `reader_process`) | portiert |
-| Gamma, Helligkeit, Kontrast | SANE (`send_gamma`) | portiert, gegen C geprüft |
-| Speichern als TIFF (16 bit, mit dpi) | neu | getestet (Simulator) |
-| Alle Bilder eines Halters nacheinander | neu | getestet (Simulator) |
-| Fokus manuell, Autofokus | Dual-IV-Befehl `SEND 0x88` aus SANE | **experimentell**, in SANE nur für den Dual IV |
-| Mehrfachabtastung | SANE-Fensterbit | ungetestet |
+| Detection, initialization, lamp | SANE (`attach`, `sane_open`, `wait_4_light`) | ported |
+| Calibration (dark/white shading) at start | SANE (`normal_calibration`) | ported, checked against C |
+| Frame selection (film strip 1–6, slides 1–4) | SANE (`set_frame`) | ported |
+| Eject the film holder | SANE (`set_frame(0xff)`), fallback `OBJECT POSITION 0x00` | ported; SANE does not enable it as an option for the Dual III |
+| Exposure 0–1000 % | SANE (window field) | ported; separate per-channel values are an extension |
+| 8/16-bit color or grayscale scans, any dpi up to 2820, scan area | SANE (`set_window`, `reader_process`) | ported |
+| Gamma, brightness, contrast | SANE (`send_gamma`) | ported, checked against C |
+| Save as TIFF (16 bit, with dpi) | new | tested (simulator) |
+| Scan all frames of a holder in a row | new | tested (simulator) |
+| Manual focus, autofocus | Dual IV command `SEND 0x88` from SANE | **experimental**, SANE supports it on the Dual IV only |
+| Multi-sampling | SANE window bit | untested |
 
-Nicht enthalten: Infrarot/ICE (hat der Dual III nicht), TWAIN/WIA-Treiber,
-grafische Oberfläche, Negativ-Umkehr mit Maskenkorrektur (`--invert` ist
-nur eine einfache Umkehrung).
+Not included: infrared/ICE (the Dual III has none), a TWAIN/WIA driver, a
+graphical user interface, negative conversion with orange mask correction
+(`--invert` is only a simple inversion).
 
-## Installation unter Windows 11
+## Installation on Windows 11
 
-### 1. WinUSB-Treiber installieren (einmalig, mit Zadig)
+### 1. Install the WinUSB driver (once, with Zadig)
 
-1. Scanner anschließen und einschalten, **ohne Filmhalter**.
-2. Zadig von der offiziellen Seite <https://zadig.akeo.ie> laden und starten.
-3. Menü **Options → List All Devices** anhaken.
-4. In der Liste den Scanner wählen. Er heißt „Dimage Scan Dual III“ oder
-   ähnlich; maßgeblich ist die **USB ID `0686 400D`**.
-5. Als Ziel-Treiber **WinUSB** wählen und **Install Driver** (oder
-   **Replace Driver**) klicken.
+1. Connect and switch on the scanner, **without a film holder**.
+2. Download Zadig from the official site <https://zadig.akeo.ie> and run it.
+3. Tick **Options → List All Devices**.
+4. Pick the scanner in the list. It is called "Dimage Scan Dual III" or
+   similar; what counts is the **USB ID `0686 400D`**.
+5. Select **WinUSB** as the target driver and click **Install Driver** (or
+   **Replace Driver**).
 
-Danach erscheint der Scanner im Geräte-Manager unter
-„Universal Serial Bus devices“. Die alte Minolta-Software funktioniert dann
-nicht mehr mit dem Gerät. Rückgängig: Geräte-Manager, Gerät rechts anklicken,
-**Gerät deinstallieren** mit „Treiber entfernen“, Scanner neu anstecken.
+The scanner then shows up in Device Manager under "Universal Serial Bus
+devices". The original Minolta software no longer works with the device.
+To undo: Device Manager, right-click the device, **Uninstall device** with
+"Delete the driver", then reconnect the scanner.
 
-`driver/dimage_dual3_winusb.inf` ist dieselbe Bindung als INF-Datei, für
-alle, die Treiberpakete selbst signieren. Ohne Signatur lehnt Windows 11 x64
-sie ab; Zadig erledigt das Signieren automatisch.
+`driver/dimage_dual3_winusb.inf` is the same binding as an INF file, for
+those who sign driver packages themselves. Unsigned, Windows 11 x64 refuses
+it; Zadig takes care of signing automatically.
 
-### 2. Programm installieren
+### 2. Install the tool
 
-1. Python 3.9 oder neuer von <https://www.python.org/downloads/windows/>
-   installieren (beim Setup „Add python.exe to PATH“ ankreuzen).
-2. Diesen Ordner irgendwohin entpacken, z. B. `C:\dimage-dual3`.
-3. `windows\install.bat` doppelklicken. Es legt eine eigene Umgebung `.venv`
-   an und installiert `pyusb`, `libusb-package` (bringt `libusb-1.0.dll`
-   mit), `numpy` und `tifffile`.
+1. Install Python 3.9 or newer from
+   <https://www.python.org/downloads/windows/> (tick "Add python.exe to
+   PATH" during setup).
+2. Clone or unpack this repository anywhere, e.g. `C:\dimage-dual3`.
+3. Double-click `windows\install.bat`. It creates its own environment
+   `.venv` and installs `pyusb`, `libusb-package` (ships `libusb-1.0.dll`),
+   `numpy` and `tifffile`.
 
-Aufruf danach in einer Eingabeaufforderung im Ordner:
+Then run it from a command prompt in that folder:
 
 ```
 windows\dimage-dual3.bat --help
 ```
 
-## Benutzung
+## Usage
 
 ```
 windows\dimage-dual3.bat info
-windows\dimage-dual3.bat scan --frame 1 -o bild1.tif
-windows\dimage-dual3.bat scan --frame 3 -r 2820 -m color16 --gamma 1.0 -o bild3.tif
-windows\dimage-dual3.bat scan --all-frames -m color16 -o streifen-{frame}.tif
-windows\dimage-dual3.bat scan --frame 2 --exposure 150 -o hell.tif
-windows\dimage-dual3.bat scan --frame 2 --area 2,2,22,34 -r 1410 -o ausschnitt.tif
+windows\dimage-dual3.bat scan --frame 1 -o frame1.tif
+windows\dimage-dual3.bat scan --frame 3 -r 2820 -m color16 --gamma 1.0 -o frame3.tif
+windows\dimage-dual3.bat scan --all-frames -m color16 -o strip-{frame}.tif
+windows\dimage-dual3.bat scan --frame 2 --exposure 150 -o bright.tif
+windows\dimage-dual3.bat scan --frame 2 --area 2,2,22,34 -r 1410 -o crop.tif
 windows\dimage-dual3.bat frame 4
 windows\dimage-dual3.bat eject
 ```
 
-Wichtige Optionen von `scan`:
+Main `scan` options:
 
-* `-r/--resolution`: dpi, Standard ist die optische Auflösung (2820).
-* `-m/--mode`: `color` (8 bit), `color16`, `gray`, `gray16`, je nachdem was
-  der Scanner meldet (`info` zeigt die Liste).
-* `--frame N` oder `--all-frames`.
-* `--exposure P` (0–1000 %, Standard 100) oder `--exposure-rgb R G B`.
-* `--gamma`: Standard 2.22 wie SANE; für Weiterverarbeitung von Negativen
-  ist `--gamma 1.0` (linear) mit `-m color16` meist besser.
-* `--invert`: einfache Umkehrung für Negative.
-* `--compress`: verlustfreie TIFF-Kompression.
-* `--focus N` / `--autofocus`: **experimentell**, siehe unten.
+* `-r/--resolution`: dpi, default is the optical resolution (2820).
+* `-m/--mode`: `color` (8 bit), `color16`, `gray`, `gray16`, depending on
+  what the scanner reports (`info` shows the list).
+* `--frame N` or `--all-frames`.
+* `--exposure P` (0–1000 %, default 100) or `--exposure-rgb R G B`.
+* `--gamma`: default 2.22 as in SANE; for further processing of negatives,
+  `--gamma 1.0` (linear) with `-m color16` is usually better.
+* `--invert`: simple inversion for negatives.
+* `--compress`: lossless TIFF compression.
+* `--focus N` / `--autofocus`: **experimental**, see below.
 
-Bei jedem Start kalibriert das Programm wie SANE (`--no-calibrate`
-überspringt das). Ein eingelegter Filmhalter erzeugt eine Warnung; wenn die
-Scans Streifen oder Farbstiche haben, ohne Halter starten und ihn erst
-einlegen, wenn „Kalibrierung ...“ durch ist.
+The tool calibrates at every start, like SANE (`--no-calibrate` skips it).
+An inserted film holder causes a warning; if scans show stripes or color
+casts, start without the holder and insert it only after "Calibrating ..."
+has finished.
 
-Globale Optionen stehen **vor** dem Befehl:
-`--log datei.txt` schreibt den kompletten USB-Mitschnitt mit,
-`--debug` zeigt mehr Meldungen, `--simulate` läuft ohne Hardware.
+Global options go **before** the command:
+`--log file.txt` records the complete USB trace,
+`--debug` shows more messages, `--simulate` runs without hardware.
 
-## Testablauf für die erste Inbetriebnahme
+## Test procedure for the first run
 
-Bei jedem Schritt mit `--log` arbeiten und das Log bei Problemen aufheben.
+Use `--log` at every step and keep the log if something goes wrong.
 
-1. **Ohne Scanner**: `windows\dimage-dual3.bat --simulate scan --frame 2 -r 300 -o sim.tif`
-   muss eine TIFF-Datei mit einem Testbild erzeugen. Dann ist die
-   Python-Seite in Ordnung.
-2. **Erkennung** (Scanner an, ohne Halter, WinUSB installiert):
+1. **Without scanner**: `windows\dimage-dual3.bat --simulate scan --frame 2 -r 300 -o sim.tif`
+   must produce a TIFF file with a test chart. Then the Python side is fine.
+2. **Detection** (scanner on, no holder, WinUSB installed):
    `windows\dimage-dual3.bat --log 1-info.txt info`.
-   Erwartet: `MINOLTA FS-V3`, 2820 dpi, Filmhalter „empty“.
-   Bei „not found“: Zadig-Schritt prüfen.
-3. **Kalibrierung**: `windows\dimage-dual3.bat --log 2-calib.txt calibrate`.
-   Der Scanner sollte hörbar arbeiten und ohne Fehler zurückkehren.
-4. **Filmhalter**: Streifenhalter einlegen, dann
+   Expected: `MINOLTA FS-V3`, 2820 dpi, film holder "empty".
+   On "not found": check the Zadig step.
+3. **Calibration**: `windows\dimage-dual3.bat --log 2-calib.txt calibrate`.
+   The scanner should audibly work and return without an error.
+4. **Film holder**: insert the strip holder, then
    `windows\dimage-dual3.bat --log 3-info.txt --no-calibrate info`.
-   Erwartet: „Film holder (35mm strip), Bild 1 von 6“.
-   Danach `... --no-calibrate frame 3`: der Halter muss sich bewegen.
-5. **Vorschau-Scan**: `windows\dimage-dual3.bat --log 4-scan.txt scan --frame 1 -r 300 -o test300.tif`.
-   Das Bild prüfen: richtig ausgerichtet, keine Streifen, Farben plausibel.
-6. **Voller Scan**: `... scan --frame 1 -m color16 -o test-full.tif`
-   (2820 dpi, 16 bit, dauert einige Minuten, Datei etwa 60 MB).
-7. **Belichtung**: zwei Scans mit `--exposure 70` und `--exposure 200`
-   müssen deutlich verschieden hell sein.
-8. **Auswerfen**: `... --no-calibrate eject`.
-9. **Experimentell, zuletzt**: `... --no-calibrate focus 0`, dann
-   `... --no-calibrate focus 60`. Meldet der Scanner „ILLEGAL REQUEST“,
-   kennt der Dual III den Fokusbefehl nicht und die Fokusfunktionen
-   bleiben aus. Sonst `scan --frame 1 -r 300 --autofocus -o af.tif`
-   (dauert mehrere Minuten, es werden rund 30 kleine Testscans gemacht).
+   Expected: "Film holder (35mm strip), frame 1 of 6".
+   Then `... --no-calibrate frame 3`: the holder must move.
+5. **Preview scan**: `windows\dimage-dual3.bat --log 4-scan.txt scan --frame 1 -r 300 -o test300.tif`.
+   Check the image: correct orientation, no stripes, plausible colors.
+6. **Full scan**: `... scan --frame 1 -m color16 -o test-full.tif`
+   (2820 dpi, 16 bit, takes a few minutes, file about 60 MB).
+7. **Exposure**: two scans with `--exposure 70` and `--exposure 200`
+   must differ clearly in brightness.
+8. **Eject**: `... --no-calibrate eject`.
+9. **Experimental, last**: `... --no-calibrate focus 0`, then
+   `... --no-calibrate focus 60`. If the scanner answers "ILLEGAL REQUEST",
+   the Dual III does not know the focus command and the focus features stay
+   off. Otherwise `scan --frame 1 -r 300 --autofocus -o af.tif`
+   (takes several minutes, about 30 small test scans).
 
-Wenn ein Schritt hängt: Strg+C, Scanner aus- und wieder einschalten.
+If a step hangs: Ctrl+C, switch the scanner off and on again.
 
-## Bekannte Risiken
+## Known risks
 
-* Der Dual III wurde nur über SANE beschrieben; die Windows-Software von
-  Minolta lädt laut einer anderen Analyse (hjr555/minolta-scanner-driver)
-  beim Start eine Firmware ins RAM. SANE tut das für den Dual III nicht und
-  meldet trotzdem „good“. Falls der Scanner auf Scan-Befehle nicht reagiert,
-  ist das die erste Spur; das Log aus Schritt 2–5 zeigt es.
-* Auswerfen und Fokus sind in SANE für den Dual III nicht freigeschaltet.
-* SANE-Eigenheiten in der Kalibrierung sind bewusst beibehalten (z. B. das
-  byteweise Abziehen des Dunkelwerts), weil genau dieser Code mit dem Gerät
-  funktioniert.
+* The Dual III is only described by SANE; according to another analysis
+  (hjr555/minolta-scanner-driver) Minolta's Windows software uploads a
+  firmware into RAM at start. SANE does not do that for the Dual III and
+  still reports "good". If the scanner does not react to scan commands,
+  that is the first lead; the logs of steps 2–5 will show it.
+* Eject and focus are not enabled for the Dual III in SANE.
+* SANE quirks in the calibration are kept on purpose (e.g. the byte-wise
+  subtraction of the dark values), because exactly this code works with
+  the device.
 
-## Aufbau
+## Layout
 
 ```
-dimage_dual3/transport.py   USB-Transport (avision_cmd, Status, REQUEST SENSE)
-dimage_dual3/algorithms.py  Kalibrierung, Gamma, Motortabelle, SET WINDOW
-dimage_dual3/scanner.py     Geräteablauf (Öffnen, Kalibrieren, Bild, Scan, Fokus)
-dimage_dual3/cli.py         Kommandozeile, TIFF-Ausgabe
-dimage_dual3/simulator.py   simulierter Scanner für Tests
-tests/                      pytest; test_against_c.py vergleicht mit dem C-Original
-driver/                     WinUSB-INF
+dimage_dual3/transport.py   USB transport (avision_cmd, status, REQUEST SENSE)
+dimage_dual3/algorithms.py  calibration, gamma, motor table, SET WINDOW
+dimage_dual3/scanner.py     device flow (open, calibrate, frames, scan, focus)
+dimage_dual3/cli.py         command line, TIFF output
+dimage_dual3/simulator.py   simulated scanner for tests
+tests/                      pytest; test_against_c.py compares with the C original
+driver/                     WinUSB INF
 windows/                    install.bat, dimage-dual3.bat
 ```
 
-Tests: `python -m pytest tests` (der C-Vergleich braucht `gcc`).
+Tests: `python -m pytest tests` (the C comparison needs `gcc`).
 
-## Mögliche nächste Schritte
+## Possible next steps
 
-* Eine kleine grafische Oberfläche mit Vorschau und Bildauswahl.
-* Eine eigenständige `.exe` (PyInstaller), damit kein Python nötig ist.
-* Ein TWAIN- oder WIA-Treiber, damit Photoshop, GIMP & Co. direkt scannen
-  können. Das ist deutlich mehr Arbeit (WIA-Minitreiber in C++ mit
-  signiertem Paket); sinnvoll erst, wenn dieses Tool auf der Hardware läuft.
+* A small graphical interface with preview and frame selection.
+* A standalone `.exe` (PyInstaller), so no Python install is needed.
+* A TWAIN or WIA driver, so Photoshop, GIMP and others can scan directly.
+  That is considerably more work (a WIA minidriver in C++ with a signed
+  package); it makes sense only once this tool works on the hardware.
 
-## Lizenz
+## License
 
-GPL-2.0-or-later, siehe `COPYING`. Abgeleitet von `backend/avision.c` aus
-SANE (Copyright 1999–2015 René Rebe, Meino Christian Cramer, Jose Paulo
-Moitinho de Almeida, Mike Kelly und weitere SANE-Beitragende). Die
-SANE-Linking-Ausnahme gilt für dieses eigenständige Programm nicht.
+GPL-2.0-or-later, see `COPYING`. Derived from `backend/avision.c` of SANE
+(Copyright 1999–2015 René Rebe, Meino Christian Cramer, Jose Paulo
+Moitinho de Almeida, Mike Kelly and other SANE contributors). The SANE
+linking exception does not apply to this standalone program.

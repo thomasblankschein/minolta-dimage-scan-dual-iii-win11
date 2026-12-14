@@ -292,7 +292,7 @@ class DualIII:
                       LIGHT_STATUS[st] if st < 6 else "reserved")
             if st in (1, 5):
                 return
-            self.progress("Lampe wärmt auf ...")
+            self.progress("Lamp warming up ...")
             self.send(DT_LIGHT, b"\x01")
             time.sleep(1)
         raise DeviceBusy("lamp did not come on within 90 s")
@@ -476,9 +476,9 @@ class DualIII:
         size = fmt.data_size
         dark = None
         if fmt.ability1 & 0x04:
-            self.progress("Kalibrierung: Dunkelwerte ...")
+            self.progress("Calibration: dark values ...")
             dark = self.read(DT_CALIB_DARK, size)
-        self.progress("Kalibrierung: Weißwerte ...")
+        self.progress("Calibration: white values ...")
         white = self.read(DT_CALIB_COLOR if fmt.channels > 1
                           else DT_CALIB_GRAY, size)
         payload, _, _ = alg.calibration_payload(
@@ -737,7 +737,7 @@ class DualIII:
                     raise ScannerError("cancelled", "CANCELLED")
                 self.set_focus(pos)
                 scores[pos] = self.focus_score(st, center_mm)
-                self.progress("Fokus %+d: Schärfe %.0f" % (pos, scores[pos]))
+                self.progress("Focus %+d: sharpness %.0f" % (pos, scores[pos]))
             return scores[pos]
 
         self.set_focus(max(-255, fmin - 50))
